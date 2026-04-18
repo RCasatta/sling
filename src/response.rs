@@ -73,6 +73,7 @@ pub async fn waitsendpay_response(
                 },
                 hops: u8::try_from(route.len() - 1)?,
                 completed_at: o.completed_at.unwrap() as u64,
+                payment_hash: Some(payment_hash.to_string()),
             }
             .write_to_file(task_ident.get_chan_id(), &config.sling_dir)
             .await?;

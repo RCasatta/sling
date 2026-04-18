@@ -851,6 +851,8 @@ pub struct SuccessReb {
     pub channel_partner: ShortChannelId,
     pub hops: u8,
     pub completed_at: u64,
+    #[serde(default)]
+    pub payment_hash: Option<String>,
 }
 impl SuccessReb {
     pub async fn write_to_file(
